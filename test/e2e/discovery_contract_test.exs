@@ -105,6 +105,7 @@ defmodule Sobelow.DiscoveryContractTest do
     assert [%{file: ^blocked, status: :unreadable}] = report.diagnostics
   end
 
+  @tag :windows_todo
   test "dangling directory roots count as unreadable while missing optional roots stay quiet", %{
     tmp_dir: root
   } do

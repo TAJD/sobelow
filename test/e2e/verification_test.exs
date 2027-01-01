@@ -403,7 +403,7 @@ defmodule Sobelow.VerificationTest do
       link = Path.join(root, relative)
       File.ln_s!(outside, link)
       assert {:error, %{reasons: [:outside_workspace]}} = Verification.start(opts)
-      File.rm!(link)
+      File.rm_rf!(link)
     end
 
     assert {:error, %{reasons: [:outside_workspace]}} =

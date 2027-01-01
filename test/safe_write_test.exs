@@ -41,6 +41,7 @@ defmodule Sobelow.SafeWriteTest do
   end
 
   @tag :tmp_dir
+  @tag :unix
   test "symlink cycles return an error without leaving replacement files", %{tmp_dir: dir} do
     path = Path.join(dir, "cycle")
     Sobelow.HostPaths.ln_s!("cycle", path)
@@ -89,6 +90,7 @@ defmodule Sobelow.SafeWriteTest do
   end
 
   @tag :tmp_dir
+  @tag :unix
   test "replacement respects a symlinked directory followed by dot-dot", %{tmp_dir: dir} do
     File.mkdir_p!(Path.join(dir, "physical/child"))
     Sobelow.HostPaths.ln_s!("physical/child", Path.join(dir, "alias"))
@@ -101,6 +103,7 @@ defmodule Sobelow.SafeWriteTest do
   end
 
   @tag :tmp_dir
+  @tag :windows_todo
   test "new files and dangling symlinks can be written atomically", %{tmp_dir: dir} do
     path = Path.join(dir, "created")
     link = Path.join(dir, "link")

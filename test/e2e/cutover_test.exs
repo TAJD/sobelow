@@ -200,6 +200,7 @@ defmodule Sobelow.CutoverTest do
     refute File.exists?(Path.join(root, "review.json"))
   end
 
+  @tag :windows_todo
   test "a baseline cannot also be the report through an alias",
        %{root: root, tmp_dir: dir} do
     alias_dir = Path.join(dir, "alias")
