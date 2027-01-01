@@ -40,15 +40,15 @@ defmodule Sobelow.Scan.SourceTree do
     end
   end
 
-  @typep ancestors :: %{optional(tuple() | String.t()) => true}
+  @typep ancestors :: %{optional({integer(), integer(), integer()}) => true}
 
   # Preserve intentionally linked sources under their original paths. A
   # directory can occur in separate branches, never in its own ancestry.
   @spec directory(Path.t(), File.Stat.t(), ancestors(), map()) :: [Path.t()]
   defp directory(path, stat, ancestors, plan) do
-    key = Sobelow.IO.identity(path, stat)
+    key = {stat.major_device, stat.minor_device, stat.inode}
 
-    if Map.has_key?(ancestors, key) do
+    if stat.inode != 0 and Map.has_key?(ancestors, key) do
       failure(path, {:error, :eloop})
     else
       case Inputs.ls(path) do

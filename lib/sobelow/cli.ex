@@ -129,14 +129,7 @@ defmodule Sobelow.CLI do
     case Sobelow.scan(request(settings, opts)) do
       {:ok, report} ->
         reserve_settings!(report, targets)
-
-        if opts[:write_baseline] do
-          create_baseline!(report, opts)
-          # On Windows a dangling output link may only resolve once the
-          # baseline exists. Recheck before the report can replace it.
-          validate_paths!(settings, opts)
-        end
-
+        if opts[:write_baseline], do: create_baseline!(report, opts)
         render(report, settings, opts)
 
         if settings.mark_skip_all do

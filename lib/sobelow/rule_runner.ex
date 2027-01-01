@@ -120,9 +120,9 @@ defmodule Sobelow.RuleRunner do
     Scan.checked()
     results
   rescue
-    _ -> failed(rule, input.path)
+    _ -> failed(rule, filename)
   catch
-    _, _ -> failed(rule, input.path)
+    _, _ -> failed(rule, filename)
   end
 
   defp finding(%Match{node: {_, metadata, _} = node} = match, rule, kind, filename, suppression)
@@ -159,9 +159,9 @@ defmodule Sobelow.RuleRunner do
   defp basis(:template), do: :template_expression
   defp basis(:pipeline), do: :configuration
 
-  defp failed(rule, path) do
+  defp failed(rule, filename) do
     Scan.diagnostic(%{
-      file: Path.expand(path, Utils.get_root()),
+      file: "/" <> filename,
       status: :analysis_error,
       rule_id: rule.id,
       message: "Custom rule #{rule.name} failed"
