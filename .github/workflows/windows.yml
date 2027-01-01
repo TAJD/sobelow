@@ -1,0 +1,38 @@
+name: Windows
+
+on:
+  push:
+    branches:
+      - windows-ci
+
+permissions:
+  contents: read
+
+env:
+  MIX_ENV: test
+
+jobs:
+  mix_test:
+    name: mix test (Windows)
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Elixir
+        uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          otp-version: 29
+          elixir-version: "1.20.x"
+
+      - name: Install Dependencies
+        run: |
+          mix local.hex --force
+          mix local.rebar --force
+          mix deps.get --only test
+
+      - name: Run Tests
+        run: mix test --exclude unix
