@@ -132,6 +132,7 @@ defmodule Sobelow.SkipsFileTest do
     end
   end
 
+  @tag :unix
   test "an unreadable existing skip file is never replaced with only new entries" do
     path = skips_path("basic")
     File.write!(path, "# keep this review history\nDEADBEEF\n")

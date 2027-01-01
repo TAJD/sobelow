@@ -54,7 +54,8 @@ defmodule SobelowTest.RCE.FileTest do
         ~s'&:file.script("startup.erl", &1)'
       ] do
     test "omits #{call}" do
-      ast = Code.string_to_quoted!("def run(file, paths, bindings), do: #{unquote(call)}")
+      call = Sobelow.HostPaths.absolute(unquote(call))
+      ast = Code.string_to_quoted!("def run(file, paths, bindings), do: #{call}")
       assert {[], _, _} = FileCheck.parse_def(ast)
     end
   end

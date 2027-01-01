@@ -263,7 +263,8 @@ defmodule SobelowTest.E2E.RegressionTest do
       System.put_env("SOBELOW_HOME", "/tmp/sobelow-home-test")
       on_exit(fn -> System.delete_env("SOBELOW_HOME") end)
 
-      assert Sobelow.version_check_file() == "/tmp/sobelow-home-test/sobelow-vsn-check"
+      assert Sobelow.version_check_file() ==
+               Path.expand("/tmp/sobelow-home-test/sobelow-vsn-check")
     end
 
     test "defaults to ~/.sobelow when unset" do

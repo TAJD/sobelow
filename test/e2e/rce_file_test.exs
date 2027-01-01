@@ -11,7 +11,7 @@ defmodule SobelowTest.E2E.RCEFileTest do
         :file.path_eval(paths, "startup.erl")
         :file.eval(local_path())
         &:file.script/1
-        :file.path_script(paths, "/opt/app/startup.erl")
+        :file.path_script(paths, #{Sobelow.HostPaths.absolute(~s("/opt/app/startup.erl"))})
         :file.eval("startup.erl", file)
         conn
       end

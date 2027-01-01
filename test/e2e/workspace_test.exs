@@ -196,6 +196,7 @@ defmodule Sobelow.WorkspaceTest do
              Sobelow.scan(root: Path.join(root, "apps/alpha"), workspace: true)
   end
 
+  @tag :unix
   test "unreadable children cannot disappear from a strict workspace or its snapshot", %{
     root: root
   } do
@@ -236,6 +237,7 @@ defmodule Sobelow.WorkspaceTest do
     assert Enum.any?(report.findings, &(&1.path == "apps/alpha/lib/shared.ex"))
   end
 
+  @tag :windows_todo
   test "a workspace cannot write a report or baseline over a child's config or skips", %{
     root: root
   } do

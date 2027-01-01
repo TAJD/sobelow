@@ -382,6 +382,7 @@ defmodule Sobelow.ReviewSummaryTest do
     end
   end
 
+  @tag :unix
   test "unsafe Markdown in filenames and arbitrary message fields cannot escape into the summary",
        %{tmp_dir: root} do
     File.cp_r!(fixture_path("no_router"), root)

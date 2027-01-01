@@ -72,7 +72,8 @@ defmodule SobelowTest.DOS.ConsultTest do
         ":file.path_consult(file)"
       ] do
     test "omits #{call}" do
-      ast = Code.string_to_quoted!("def read(file, paths), do: #{unquote(call)}")
+      call = Sobelow.HostPaths.absolute(unquote(call))
+      ast = Code.string_to_quoted!("def read(file, paths), do: #{call}")
       assert {[], _, _} = Consult.parse_def(ast)
     end
   end

@@ -84,6 +84,7 @@ defmodule SobelowTest.SarifTest do
   end
 
   @tag :tmp_dir
+  @tag :unix
   test "reserved filename characters remain part of a SARIF path", %{tmp_dir: tmp_dir} do
     Application.put_env(:sobelow, :root, tmp_dir)
 

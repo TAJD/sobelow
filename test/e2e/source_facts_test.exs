@@ -88,6 +88,7 @@ defmodule Sobelow.SourceFactsTest do
   end
 
   @tag :tmp_dir
+  @tag :unix
   test "source and template discovery treat the selected directory literally", %{tmp_dir: dir} do
     File.cp_r!(fixture_path("no_router"), Path.join(dir, "a"))
 

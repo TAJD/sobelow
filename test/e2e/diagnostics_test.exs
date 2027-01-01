@@ -92,6 +92,7 @@ defmodule Sobelow.DiagnosticsTest do
     assert stderr =~ "unparseable: 1, pending: 0"
   end
 
+  @tag :unix
   test "unreadable project sources are reported once and remain nonfatal" do
     path = temp_fixture_file("basic", "lib/unreadable.ex", "defmodule Unreadable do\nend\n")
     File.chmod!(path, 0o000)

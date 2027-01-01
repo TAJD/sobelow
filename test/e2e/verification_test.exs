@@ -390,6 +390,7 @@ defmodule Sobelow.VerificationTest do
     assert {:error, %{coverage: :empty}} = Verification.start(root: root, only: ["Traversal"])
   end
 
+  @tag :windows_todo
   test "tracked reads reject links in source, config, dependencies and explicit paths", %{
     opts: opts,
     root: root,
@@ -414,6 +415,7 @@ defmodule Sobelow.VerificationTest do
     assert Inputs.observer() == nil
   end
 
+  @tag :windows_todo
   test "a non-source link may only name a regular file within the root", %{
     opts: opts,
     root: root,
@@ -495,6 +497,7 @@ defmodule Sobelow.VerificationTest do
     assert Inputs.current?(root, root_manifest)
   end
 
+  @tag :windows_todo
   test "the actual selection controls link handling, including scripts and explicit reads", %{
     root: root
   } do

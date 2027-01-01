@@ -38,6 +38,7 @@ defmodule Sobelow.Agent.CLITest do
 
   defp initialized, do: %{jsonrpc: "2.0", method: "notifications/initialized"}
 
+  @tag :unix
   test "configuration uses absolute paths and preserves host settings across clients", %{
     tmp_dir: dir
   } do

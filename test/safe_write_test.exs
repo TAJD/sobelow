@@ -3,6 +3,7 @@ defmodule Sobelow.SafeWriteTest do
   alias Sobelow.SafeWrite
 
   @tag :tmp_dir
+  @tag :unix
   test "replacement preserves permissions and follows an existing symlink", %{tmp_dir: dir} do
     path = Path.join(dir, "config")
     link = Path.join(dir, "link")
@@ -28,6 +29,7 @@ defmodule Sobelow.SafeWriteTest do
   end
 
   @tag :tmp_dir
+  @tag :unix
   test "symlink cycles return an error without leaving replacement files", %{tmp_dir: dir} do
     path = Path.join(dir, "cycle")
     File.ln_s!("cycle", path)
@@ -36,6 +38,7 @@ defmodule Sobelow.SafeWriteTest do
   end
 
   @tag :tmp_dir
+  @tag :unix
   test "invalid parent paths and missing parents retain filesystem error reasons", %{tmp_dir: dir} do
     path = Path.join(dir, "parent")
     File.write!(path, "original")
@@ -75,6 +78,7 @@ defmodule Sobelow.SafeWriteTest do
   end
 
   @tag :tmp_dir
+  @tag :windows_todo
   test "replacement respects a symlinked directory followed by dot-dot", %{tmp_dir: dir} do
     File.mkdir_p!(Path.join(dir, "physical/child"))
     File.ln_s!("physical/child", Path.join(dir, "alias"))
@@ -87,6 +91,7 @@ defmodule Sobelow.SafeWriteTest do
   end
 
   @tag :tmp_dir
+  @tag :windows_todo
   test "new files and dangling symlinks can be written atomically", %{tmp_dir: dir} do
     path = Path.join(dir, "created")
     link = Path.join(dir, "link")
@@ -99,6 +104,7 @@ defmodule Sobelow.SafeWriteTest do
 
   if System.find_executable("mkfifo") do
     @tag :tmp_dir
+    @tag :unix
     test "special files are refused rather than opened or replaced", %{tmp_dir: dir} do
       fifo = Path.join(dir, "fifo")
       assert {_, 0} = System.cmd("mkfifo", [fifo])

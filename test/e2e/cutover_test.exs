@@ -173,6 +173,7 @@ defmodule Sobelow.CutoverTest do
     end
   end
 
+  @tag :windows_todo
   test "conflicting actions cannot edit or overwrite review files",
        %{root: root, config: config, skips: skips} do
     File.write!(config, "[private: true]")
@@ -200,6 +201,7 @@ defmodule Sobelow.CutoverTest do
     refute File.exists?(Path.join(root, "review.json"))
   end
 
+  @tag :windows_todo
   test "a baseline cannot also be the report through an alias",
        %{root: root, tmp_dir: dir} do
     alias_dir = Path.join(dir, "alias")

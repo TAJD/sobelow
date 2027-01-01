@@ -97,7 +97,7 @@ defmodule Sobelow.GithubAnnotationsTest do
     System.put_env("GITHUB_WORKSPACE", workspace)
     filename = Path.expand("lib/controller.ex")
     add(filename: filename)
-    assert FindingLog.github() =~ "file=#{filename},"
+    assert FindingLog.github() =~ "file=#{String.replace(filename, ":", "%3A")},"
   end
 
   test "a scan root is matched on complete path segments" do

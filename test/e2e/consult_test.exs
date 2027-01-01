@@ -10,7 +10,7 @@ defmodule SobelowTest.E2E.ConsultTest do
         paths |> :file.path_consult(file)
         :file.path_consult(paths, "settings.config")
         :file.consult(local_path())
-        :file.path_consult(paths, "/etc/settings.config")
+        :file.path_consult(paths, #{Sobelow.HostPaths.absolute(~s("/etc/settings.config"))})
       end
     end
     """)

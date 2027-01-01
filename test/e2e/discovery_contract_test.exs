@@ -88,6 +88,7 @@ defmodule Sobelow.DiscoveryContractTest do
     assert {:ok, %{status: :complete}} = Sobelow.scan(opts)
   end
 
+  @tag :unix
   test "an unreadable directory is counted once and cannot pass strict coverage", %{tmp_dir: dir} do
     File.cp_r!(fixture_path("basic"), dir)
     blocked = Path.join(dir, "lib/blocked")
@@ -104,6 +105,7 @@ defmodule Sobelow.DiscoveryContractTest do
     assert [%{file: ^blocked, status: :unreadable}] = report.diagnostics
   end
 
+  @tag :windows_todo
   test "dangling directory roots count as unreadable while missing optional roots stay quiet", %{
     tmp_dir: root
   } do
@@ -128,6 +130,7 @@ defmodule Sobelow.DiscoveryContractTest do
     assert restored.counts == clean.counts
   end
 
+  @tag :windows_todo
   test "cycles and dangling files cannot hide readable symlinked inputs", %{tmp_dir: dir} do
     File.cp_r!(fixture_path("no_router"), dir)
     File.mkdir!(Path.join(dir, "outside"))
@@ -161,6 +164,7 @@ defmodule Sobelow.DiscoveryContractTest do
   end
 
   if System.find_executable("mkfifo") do
+    @tag :unix
     test "special sources and support files cannot block on an absent writer", %{tmp_dir: dir} do
       File.cp_r!(fixture_path("basic"), dir)
       input = Path.join(dir, "pipe")

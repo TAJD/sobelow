@@ -490,6 +490,7 @@ defmodule Sobelow.AgentTest do
     end
   end
 
+  @tag :unix
   test "source-derived locations cannot inject instructions in a response", %{
     root: root,
     session: session

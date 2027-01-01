@@ -38,7 +38,8 @@ defmodule SobelowTest.RCE.CompileTest do
         "Code.compile_string(input, file, extra)"
       ] do
     test "omits #{source}" do
-      ast = Code.string_to_quoted!("def run(input, file, root), do: #{unquote(source)}")
+      source = Sobelow.HostPaths.absolute(unquote(source))
+      ast = Code.string_to_quoted!("def run(input, file, root), do: #{source}")
       assert {[], _, _} = Compile.parse_def(ast)
     end
   end

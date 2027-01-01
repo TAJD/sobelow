@@ -17,6 +17,9 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
+      - name: Keep Unix line endings
+        run: git config --global core.autocrlf false
+
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,4 +38,4 @@ jobs:
           mix deps.get --only test
 
       - name: Run Tests
-        run: mix test --exclude unix
+        run: mix test
