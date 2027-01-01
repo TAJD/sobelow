@@ -79,7 +79,7 @@ defmodule Sobelow.LockfileFallbackTest do
       assert [%{status: :unreadable, file: ^path}] = bad.diagnostics
       File.rmdir!(path)
 
-      File.ln_s!("missing", path)
+      Sobelow.HostPaths.ln_s!("missing", path)
       assert {:ok, dangling} = Sobelow.scan([incremental: true] ++ opts)
       assert dangling.exit_status == 2
       assert dangling.incremental == nil

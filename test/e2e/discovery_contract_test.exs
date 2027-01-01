@@ -105,7 +105,6 @@ defmodule Sobelow.DiscoveryContractTest do
     assert [%{file: ^blocked, status: :unreadable}] = report.diagnostics
   end
 
-  @tag :windows_todo
   test "dangling directory roots count as unreadable while missing optional roots stay quiet", %{
     tmp_dir: root
   } do
@@ -116,7 +115,7 @@ defmodule Sobelow.DiscoveryContractTest do
     assert {:ok, clean} = Sobelow.scan([snapshot: true] ++ opts)
     assert clean.status == :complete
     roots = for name <- ~w(web config scripts priv), do: Path.join(root, name)
-    for path <- roots, do: File.ln_s!("missing", path)
+    for path <- roots, do: Sobelow.HostPaths.ln_s!("missing", path)
     assert {:ok, partial} = Sobelow.scan([snapshot: clean.snapshot] ++ opts)
     assert partial.status == :partial
     assert partial.exit_status == 2
@@ -134,10 +133,10 @@ defmodule Sobelow.DiscoveryContractTest do
     File.cp_r!(fixture_path("no_router"), dir)
     File.mkdir!(Path.join(dir, "outside"))
     File.write!(Path.join(dir, "outside/code.ex"), "def read(path), do: File.read(path)")
-    File.ln_s!("../outside", Path.join(dir, "lib/linked"))
-    File.ln_s!(".", Path.join(dir, "lib/cycle"))
-    File.ln_s!("missing", Path.join(dir, "lib/missing.ex"))
-    File.ln_s!("missing", Path.join(dir, "lib/missing.txt"))
+    Sobelow.HostPaths.ln_s!("../outside", Path.join(dir, "lib/linked"))
+    Sobelow.HostPaths.ln_s!(".", Path.join(dir, "lib/cycle"))
+    Sobelow.HostPaths.ln_s!("missing", Path.join(dir, "lib/missing.ex"))
+    Sobelow.HostPaths.ln_s!("missing", Path.join(dir, "lib/missing.txt"))
     File.write!(Path.join(dir, "lib/.hidden.ex"), "def invalid(")
     for i <- 1..20, do: File.write!(Path.join(dir, "lib/note_#{i}.txt"), "")
     assert {:ok, report} = Sobelow.scan(root: dir, strict: true, router: :none)

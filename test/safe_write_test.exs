@@ -41,10 +41,9 @@ defmodule Sobelow.SafeWriteTest do
   end
 
   @tag :tmp_dir
-  @tag :unix
   test "symlink cycles return an error without leaving replacement files", %{tmp_dir: dir} do
     path = Path.join(dir, "cycle")
-    File.ln_s!("cycle", path)
+    Sobelow.HostPaths.ln_s!("cycle", path)
     assert {:error, :eloop} = SafeWrite.write(path, "replacement")
     assert File.ls!(dir) == ["cycle"]
   end
@@ -90,11 +89,10 @@ defmodule Sobelow.SafeWriteTest do
   end
 
   @tag :tmp_dir
-  @tag :windows_todo
   test "replacement respects a symlinked directory followed by dot-dot", %{tmp_dir: dir} do
     File.mkdir_p!(Path.join(dir, "physical/child"))
-    File.ln_s!("physical/child", Path.join(dir, "alias"))
-    File.ln_s!("alias/../config", Path.join(dir, "link"))
+    Sobelow.HostPaths.ln_s!("physical/child", Path.join(dir, "alias"))
+    Sobelow.HostPaths.ln_s!("alias/../config", Path.join(dir, "link"))
     File.write!(Path.join(dir, "config"), "wrong target")
 
     assert :ok = SafeWrite.write(Path.join(dir, "link"), "replacement")
@@ -103,11 +101,10 @@ defmodule Sobelow.SafeWriteTest do
   end
 
   @tag :tmp_dir
-  @tag :windows_todo
   test "new files and dangling symlinks can be written atomically", %{tmp_dir: dir} do
     path = Path.join(dir, "created")
     link = Path.join(dir, "link")
-    File.ln_s!("created", link)
+    Sobelow.HostPaths.ln_s!("created", link)
     assert :ok = SafeWrite.write(link, "contents")
     assert File.read!(path) == "contents"
     assert File.read_link!(link) == "created"

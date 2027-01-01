@@ -206,7 +206,7 @@ defmodule Sobelow.CutoverTest do
     File.ln_s!(root, alias_dir)
     path = Path.join(root, "review.json")
     link = Path.join(root, "out.json")
-    File.ln_s!("review.json", link)
+    Sobelow.HostPaths.ln_s!("review.json", link)
     create = ~w(--write-baseline review.json --baseline-owner owner --baseline-reason checked)
 
     for out <- [link, Path.join(alias_dir, "review.json")] do

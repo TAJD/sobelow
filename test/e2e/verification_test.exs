@@ -390,7 +390,6 @@ defmodule Sobelow.VerificationTest do
     assert {:error, %{coverage: :empty}} = Verification.start(root: root, only: ["Traversal"])
   end
 
-  @tag :windows_todo
   test "tracked reads reject links in source, config, dependencies and explicit paths", %{
     opts: opts,
     root: root,
@@ -415,7 +414,6 @@ defmodule Sobelow.VerificationTest do
     assert Inputs.observer() == nil
   end
 
-  @tag :windows_todo
   test "a non-source link may only name a regular file within the root", %{
     opts: opts,
     root: root,
@@ -427,7 +425,7 @@ defmodule Sobelow.VerificationTest do
     alt = Path.join(lib, "intro.txt")
     File.write!(doc, "PRIVATE")
     File.write!(alt, "PRIVATE")
-    File.ln_s!("../notes.txt", link)
+    Sobelow.HostPaths.ln_s!("../notes.txt", link)
     {:ok, task} = Verification.start(opts)
     result = Verification.finish(task)
     assert result.decision == :pass
@@ -436,7 +434,7 @@ defmodule Sobelow.VerificationTest do
     assert Verification.confirm(task, result) == result
 
     File.rm!(link)
-    File.ln_s!("intro.txt", link)
+    Sobelow.HostPaths.ln_s!("intro.txt", link)
     assert Verification.confirm(task, result).reasons == [:stale_scan]
     {:ok, local} = Verification.start(opts)
     final = Verification.finish(local)
@@ -497,12 +495,11 @@ defmodule Sobelow.VerificationTest do
     assert Inputs.current?(root, root_manifest)
   end
 
-  @tag :windows_todo
   test "the actual selection controls link handling, including scripts and explicit reads", %{
     root: root
   } do
     file = Path.join(root, "lib/example.exs")
-    File.ln_s!("store.ex", file)
+    Sobelow.HostPaths.ln_s!("store.ex", file)
     assert {:ok, _} = Verification.start(root: root)
 
     assert {:error, %{reasons: [:outside_workspace]}} =

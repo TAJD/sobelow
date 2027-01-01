@@ -229,7 +229,7 @@ defmodule Sobelow.WorkspaceTest do
   test "a dangling child descriptor is reported alongside readable siblings", %{root: root} do
     path = Path.join(root, "apps/beta/mix.exs")
     File.rm!(path)
-    File.ln_s!("absent.exs", path)
+    Sobelow.HostPaths.ln_s!("absent.exs", path)
     assert {:ok, report} = Sobelow.scan(root: root, workspace: true, strict: true)
     assert report.status == :partial
     assert [%{status: :unreadable, file: ^path}] = report.diagnostics
