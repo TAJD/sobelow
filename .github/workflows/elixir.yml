@@ -144,3 +144,44 @@ jobs:
       - name: Check the Hex package in stock ElixirLS
         if: ${{ matrix.checkFormatAndWarnings }}
         run: bash test/elixir_ls_smoke.sh
+
+  windows:
+    name: Windows paths and links
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Keep Unix line endings
+        run: git config --global core.autocrlf false
+
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Elixir
+        uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          otp-version: 29
+          elixir-version: "1.20.x"
+
+      - name: Install Dependencies
+        run: |
+          mix local.hex --force
+          mix local.rebar --force
+          mix deps.get --only test
+
+      # Tests tagged `unix` rely on permissions, pipes, file IDs or error codes
+      # that Windows does not provide.
+      - name: Run path, link and report tests
+        run: >
+          mix test --exclude unix
+          test/utils_test.exs
+          test/sarif_test.exs
+          test/safe_write_test.exs
+          test/editor_server_test.exs
+          test/e2e/custom_rules_test.exs
+          test/e2e/cutover_test.exs
+          test/e2e/source_memory_test.exs

@@ -250,6 +250,7 @@ defmodule Sobelow.CutoverTest do
     assert File.read!(path) == bytes
   end
 
+  @tag :unix
   test "a baseline cannot also be the report through a hard link", %{root: root} do
     path = Path.join(root, "review.json")
     hard = Path.join(root, "another.json")
