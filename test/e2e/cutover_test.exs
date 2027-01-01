@@ -173,7 +173,6 @@ defmodule Sobelow.CutoverTest do
     end
   end
 
-  @tag :windows_todo
   test "conflicting actions cannot edit or overwrite review files",
        %{root: root, config: config, skips: skips} do
     File.write!(config, "[private: true]")
@@ -201,7 +200,6 @@ defmodule Sobelow.CutoverTest do
     refute File.exists?(Path.join(root, "review.json"))
   end
 
-  @tag :windows_todo
   test "a baseline cannot also be the report through an alias",
        %{root: root, tmp_dir: dir} do
     alias_dir = Path.join(dir, "alias")
@@ -220,13 +218,24 @@ defmodule Sobelow.CutoverTest do
     refute File.exists?(path)
     cli(root, "next", create)
     bytes = File.read!(path)
+
+    assert_raise Mix.Error, ~r/different paths/, fn ->
+      cli(root, "next", ["--baseline", "review.json", "--out", link])
+    end
+
+    assert File.read!(path) == bytes
+  end
+
+  @tag :windows_todo
+  test "a baseline cannot also be the report through a hard link", %{root: root} do
+    path = Path.join(root, "review.json")
     hard = Path.join(root, "another.json")
+    cli(root, "next", ~w(--write-baseline review.json --baseline-owner o --baseline-reason r))
+    bytes = File.read!(path)
     File.ln!(path, hard)
 
-    for out <- [hard, link] do
-      assert_raise Mix.Error, ~r/different paths/, fn ->
-        cli(root, "next", ["--baseline", "review.json", "--out", out])
-      end
+    assert_raise Mix.Error, ~r/different paths/, fn ->
+      cli(root, "next", ["--baseline", "review.json", "--out", hard])
     end
 
     assert File.read!(path) == bytes

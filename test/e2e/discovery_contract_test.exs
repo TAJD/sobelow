@@ -130,7 +130,6 @@ defmodule Sobelow.DiscoveryContractTest do
     assert restored.counts == clean.counts
   end
 
-  @tag :windows_todo
   test "cycles and dangling files cannot hide readable symlinked inputs", %{tmp_dir: dir} do
     File.cp_r!(fixture_path("no_router"), dir)
     File.mkdir!(Path.join(dir, "outside"))
